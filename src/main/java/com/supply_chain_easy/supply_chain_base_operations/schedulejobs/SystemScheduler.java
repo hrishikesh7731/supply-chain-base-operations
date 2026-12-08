@@ -23,10 +23,7 @@ public class SystemScheduler {
     public void processFailedAndInQueueNotification() {
 
         // Process queued notifications
-        List<Notification> queuedNotifications =
-                notificationService.fetchByNotificationStatus(
-                        NotificationStatus.IN_QUEUE
-                );
+        List<Notification> queuedNotifications = notificationService.fetchByNotificationStatus(NotificationStatus.IN_QUEUE);
 
         for (Notification notification : queuedNotifications) {
             notificationService.sendNotification(notification);

@@ -25,10 +25,7 @@ public class CompanyService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    public Employee createAdminUserForCompany(
-            Company company,
-            ApplicationCode applicationCode,
-            String rawPassword) {
+    public Employee createAdminUserForCompany(Company company, ApplicationCode applicationCode, String rawPassword) {
 
         Role adminRole = roleService.createAdminRole(company.getLegalName(), applicationCode);
         Employee adminUser = SystemTransformer.mapCompanyToAdminEmployee(company, adminRole);
