@@ -3,6 +3,7 @@ package com.supply_chain_easy.supply_chain_base_operations.utilites;
 import com.supply_chain_easy.supply_chain_base_operations.constants.SystemConstant;
 import com.supply_chain_easy.supply_chain_base_operations.models.Role;
 import com.supply_chain_easy.supply_chain_base_operations.models.User;
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
@@ -31,10 +32,17 @@ public class JwtUtility{
         claims.put("roles", roleNames);
 
         return Jwts.builder()
-                .claims(claims)
-                .expiration(new Date(System.currentTimeMillis()+ SystemConstant.JWT_EXPIRATION_TIME))
-                .issuedAt(new Date())
+                .addClaims(claims)
+                .setExpiration(new Date(System.currentTimeMillis() + SystemConstant.JWT_EXPIRATION_TIME))
+                .setIssuedAt(new Date())
                 .signWith(key)
                 .compact();
+    }
+    public Claims extractAllClaims(String token){
+        return Jwts.parserBuilder()
+                .setSigningKey(key)
+                .build()
+                .parseClaimsJws(token)
+                .getBody();
     }
 }
